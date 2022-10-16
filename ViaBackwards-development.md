@@ -14,7 +14,7 @@ public final class Protocol1_19_1To1_19 extends BackwardsProtocol<ClientboundPac
 ```java
     // ...
     // ViaBackwards uses its own mappings and also needs a translatablerewriter for translation mappings
-    public static final BackwardsMappings MAPPINGS = new BackwardsMappings("1.20", "1.19", Protocol1_20To1_19_1.class, true);
+    public static final BackwardsMappings MAPPINGS = new BackwardsMappings("1.x", "1.y", Protocol1_xTo1_y.class, true); // Uses the ViaVersion protocol class as a parameter!
     private final TranslatableRewriter translatableRewriter = new TranslatableRewriter(this);
 
     @Override
@@ -57,3 +57,4 @@ public final class Protocol1_19_1To1_19 extends BackwardsProtocol<ClientboundPac
     }
 ```
 
+Mapping new to old entity types has to be done in code, same for their metadata and particle data. Most other registry type mappings (blocks, sounds, items, simple particles, enchantments, ...) are done via the json mappings.
