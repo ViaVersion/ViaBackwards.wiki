@@ -58,3 +58,12 @@ public final class Protocol1_19_1To1_19 extends BackwardsProtocol<ClientboundPac
 ```
 
 Mapping new to old entity types has to be done in code, same for their metadata and particle data. Most other registry type mappings (blocks, sounds, items, simple particles, enchantments, ...) are done via the json mappings.
+
+### Diff mappings
+#### Wildcard blockstate mappings
+Instead of manually mapping every single property iteration of a blockstate, use:
+```json
+"minecraft:mangrove_wood": "minecraft:acacia_wood[",
+```
+
+The `[` at the end signalized that properties are copied across the mappings.
