@@ -43,7 +43,7 @@ public final class Protocol1_19_1To1_19 extends BackwardsProtocol<ClientboundPac
         final SoundRewriter<ClientboundPacketsOld> soundRewriter = new SoundRewriter<>(this);
         soundRewriter.registerStopSound(ClientboundPacketsOld.STOP_SOUND);
         soundRewriter.register1_19_3Sound(ClientboundPacketsOld.SOUND);
-        soundRewriter.register1_19_3Sound(ClientboundPacketsOld.ENTITY_SOUND);
+        soundRewriter.registerSound(ClientboundPacketsOld.ENTITY_SOUND);
     }
 
     @Override
