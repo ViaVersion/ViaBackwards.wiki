@@ -21,10 +21,7 @@ public final class Protocol1_19_1To1_19 extends BackwardsProtocol<ClientboundPac
     @Override
     protected void registerPackets() {
         // Make sure this protocol's mappingdata is loaded after ViaVersion has loaded theirs, since VB depends on it instead of duplicating all the data
-        executeAsyncAfterLoaded(Protocol1_20To1_19_1.class, () -> {
-            MAPPINGS.load();
-            entityRewriter.onMappingDataLoaded();
-        });
+        executeAsyncAfterLoaded(Protocol1_ViaVersion.class, this::loadMappingData);
 
         // Registers translatable mappings
         translatableRewriter.registerComponentPacket(ClientboundPacketsOld.ACTIONBAR);
@@ -51,6 +48,39 @@ public final class Protocol1_19_1To1_19 extends BackwardsProtocol<ClientboundPac
     @Override
     public TranslatableRewriter getTranslatableRewriter() {
         return translatableRewriter;
+    }
+```
+
+### Entity data
+```java
+    @Override
+    public void registerRewrites() {
+        /*filter().handler((event, meta) -> {
+            int id = meta.metaType().typeId();
+            if (id >= ac) {
+                return;
+            } else if (id >= ab) {
+                id--;
+            }
+
+            meta.setMetaType(Types1_z.META_TYPES.byId(id));
+        });*/
+        registerMetaTypeHandler(Types1_z.META_TYPES.itemType, Types1_z.META_TYPES.blockStateType, Types1_z.META_TYPES.particleType, Types1_z.META_TYPES.optionalComponentType);
+
+        filter().filterFamily(Types1_z.MINECART_ABSTRACT).index(11).handler((event, meta) -> {
+            final int blockState = meta.value();
+            meta.setValue(protocol.getMappingData().getNewBlockStateId(blockState));
+        });
+
+        // Remove metadata of new entity type
+        // filter().type(Entity1_xTypes.SNIFFER).removeIndex(newIndex);
+    }
+
+    @Override
+    public void onMappingDataLoaded() {
+        mapTypes();
+
+        // mapEntityTypeWithData(Entity1_xTypes.SNIFFER, Entity1_xTypes.RAVAGER).jsonName();
     }
 ```
 
