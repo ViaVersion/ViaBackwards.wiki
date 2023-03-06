@@ -1,7 +1,3 @@
-Welcome to the ViaBackwards wiki!
-
-There's only one configurable thing of interest for ViaBackwards, so here it is.
-
 ## Changing item and entity names
 Since 4.6.0, mapping files are stored in a new, compact format, so editing them has become slightly more difficult:
 1. Open the ViaBackwards jar (with a program like 7zip or WinRAR) and navigate to `assets/viabackwards/data`.
