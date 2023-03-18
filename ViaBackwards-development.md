@@ -64,7 +64,7 @@ public final class Protocol1_19_1To1_19 extends BackwardsProtocol<ClientboundPac
 
             meta.setMetaType(Types1_z.META_TYPES.byId(id));
         });*/
-        registerMetaTypeHandler(Types1_z.META_TYPES.itemType, Types1_z.META_TYPES.blockStateType, Types1_z.META_TYPES.particleType, Types1_z.META_TYPES.optionalComponentType);
+        registerMetaTypeHandler(Types1_z.META_TYPES.itemType, Types1_z.META_TYPES.blockStateType, Types1_z.META_TYPES.particleType, Types1_z.META_TYPES.optionalComponentType, Types1_z.META_TYPES.componentType);
 
         filter().filterFamily(Types1_z.MINECART_ABSTRACT).index(11).handler((event, meta) -> {
             final int blockState = meta.value();
