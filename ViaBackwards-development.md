@@ -15,7 +15,7 @@ public final class Protocol1_19_1To1_19 extends BackwardsProtocol<ClientboundPac
 ```java
     // ...
     // ViaBackwards uses its own mappings and also needs a translatablerewriter for translation mappings
-    public static final BackwardsMappings MAPPINGS = new BackwardsMappings("1.x", "1.y", Protocol1_xTo1_y.class, true); // Uses the ViaVersion protocol class as a parameter!
+    public static final BackwardsMappings MAPPINGS = new BackwardsMappings("1.x", "1.y", Protocol1_xTo1_y.class); // Uses the ViaVersion protocol class as a parameter!
     private final TranslatableRewriter translatableRewriter = new TranslatableRewriter(this);
 
     @Override
