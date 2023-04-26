@@ -23,13 +23,13 @@ public final class Protocol1_19_1To1_19 extends BackwardsProtocol<ClientboundPac
         super.registerPackets();
 
         // Registers translatable mappings
+        //translatableRewriter.registerOpenWindow(ClientboundPacketsOld.OPEN_WINDOW); // Handled by registerOpenWindow in item rewriters
         translatableRewriter.registerComponentPacket(ClientboundPacketsOld.ACTIONBAR);
         translatableRewriter.registerComponentPacket(ClientboundPacketsOld.TITLE_TEXT);
         translatableRewriter.registerComponentPacket(ClientboundPacketsOld.TITLE_SUBTITLE);
         translatableRewriter.registerBossBar(ClientboundPacketsOld.BOSSBAR);
         translatableRewriter.registerDisconnect(ClientboundPacketsOld.DISCONNECT);
         translatableRewriter.registerTabList(ClientboundPacketsOld.TAB_LIST);
-        translatableRewriter.registerOpenWindow(ClientboundPacketsOld.OPEN_WINDOW);
         translatableRewriter.registerCombatKill(ClientboundPacketsOld.COMBAT_KILL);
         translatableRewriter.registerComponentPacket(ClientboundPacketsOld.SYSTEM_CHAT);
         translatableRewriter.registerComponentPacket(ClientboundPacketsOld.DISGUISED_CHAT);
