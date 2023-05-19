@@ -30,7 +30,7 @@ public final class Protocol1_19_1To1_19 extends BackwardsProtocol<ClientboundPac
         translatableRewriter.registerBossBar(ClientboundPacketsOld.BOSSBAR);
         translatableRewriter.registerDisconnect(ClientboundPacketsOld.DISCONNECT);
         translatableRewriter.registerTabList(ClientboundPacketsOld.TAB_LIST);
-        translatableRewriter.registerCombatKill(ClientboundPacketsOld.COMBAT_KILL);
+        translatableRewriter.registerCombatKill1_20(ClientboundPacketsOld.COMBAT_KILL);
         translatableRewriter.registerComponentPacket(ClientboundPacketsOld.SYSTEM_CHAT);
         translatableRewriter.registerComponentPacket(ClientboundPacketsOld.DISGUISED_CHAT);
         translatableRewriter.registerPing();
