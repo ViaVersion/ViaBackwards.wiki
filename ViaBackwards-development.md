@@ -50,6 +50,9 @@ public final class Protocol1_19_1To1_19 extends BackwardsProtocol<ClientboundPac
     }
 ```
 
+### Entity, block and item rewriters
+Extend the ViaBackwards provided ones: `com.viaversion.viabackwards.api.rewriters.EntityRewriter` and `com.viaversion.viabackwards.api.rewriters.ItemRewriter`
+
 ### Entity data
 ```java
     @Override
